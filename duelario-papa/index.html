@@ -207,11 +207,12 @@ function viewHome(scrollIdx){stopSpeak();setNav(null);
  <div style="text-align:left;margin-top:1.4rem">
  <a class="btn" href="#carta">${last?'Empezar por la carta':'Empezar: una carta para ti'}</a>
  ${last&&last!=='carta'?`<a class="btn alt" href="#${last}">Continuar donde me quedé:<br>${esc(label(last))}</a>`:''}
+ ${matchMedia('(display-mode: standalone)').matches||navigator.standalone?'':`<div class="card"><p class="kick">Tenlo a la mano</p><p style="margin:.3rem 0 0">Para abrirlo como una aplicación: en <b>Android</b>, menú ⋮ de Chrome y «Agregar a pantalla principal». En <b>iPhone</b>, botón Compartir de Safari y «Agregar a inicio».</p></div>`}
  <div class="card"><b style="color:var(--navy)">Ve a tu paso</b><p style="margin:.3rem 0 0">No tienes que seguir el orden. Elige lo que hoy te haga falta en el índice de abajo. Con <b>A−</b> y <b>A+</b>, arriba, cambias el tamaño de la letra.</p></div>
  <div class="card"><label class="lab" for="say" style="font-weight:700;color:var(--navy)">¿Cómo le decías a tu papá?</label><p class="sm" style="margin:.2rem 0 .6rem">Si le decías pa, papi, jefe o por su nombre, escríbelo aquí y lo pondré en todas las páginas. Si no, déjalo vacío.</p><input type="text" id="say" placeholder="papá" autocomplete="off" value="${esc(store.say||'')}"><div class="saved" id="sayS" aria-live="polite"></div></div>
  <div id="idx"></div>${idx.replace('<p class="grp">PARA COMENZAR','<p class="sm" style="margin:1.2rem 0 0;font-style:italic">Hay días en que necesitas hablar de algo en particular. Búscalo aquí y ve directo a esa página.</p><p class="grp">PARA COMENZAR')}
  <p class="grp">TUS ESCRITOS</p><ul class="idx"><li><a href="#escritos"><span class="n d" aria-hidden="true">✎</span><span class="tt">Mis escritos<br><span class="sm">Léelos juntos y cópialos</span></span></a></li></ul>
- ${matchMedia('(display-mode: standalone)').matches||navigator.standalone?'':`<div class="card"><p class="kick">Tenlo a la mano</p><p style="margin:.3rem 0 0">Para abrirlo como una aplicación: en <b>Android</b>, menú ⋮ de Chrome y «Agregar a pantalla principal». En <b>iPhone</b>, botón Compartir de Safari y «Agregar a inicio».</p></div>`}
+ 
  <img class="orn" src="img/flores-abajo.webp" alt="" style="margin-top:1.6rem;width:min(60%,14rem)" loading="lazy">
  <p class="closer" style="margin-bottom:.4rem">Abrazando el duelo, transformando vidas</p>
  <div class="card" style="text-align:center"><b style="color:var(--navy)">¿Quieres que te acompañemos?</b><a class="btn wa" href="${WA}" target="_blank" rel="noopener">Escríbenos por WhatsApp</a><p class="sm" style="margin:0">${WAN}</p><p class="closer" style="margin:.8rem 0 0">No camines en soledad.</p></div>
